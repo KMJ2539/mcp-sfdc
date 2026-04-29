@@ -1,0 +1,39 @@
+{
+  "name": "sfdc-mcp",
+  "version": "0.0.1",
+  "description": "Run Salesforce from inside Claude Code. One sentence in, multi-step org work out.",
+  "type": "module",
+  "bin": {
+    "sfdc-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest",
+    "test:integration": "tsx scripts/integration-metadata.ts",
+    "test:integration:cleanup": "tsx scripts/integration-metadata.ts cleanup"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "jsforce": "^3.6.0",
+    "jszip": "^3.10.1",
+    "zod": "^3.23.8",
+    "zod-to-json-schema": "^3.23.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
